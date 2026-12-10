@@ -39,6 +39,7 @@ export const SIZES: SizePreset[] = [
   { id: "l32-1440", format: "3x2", label: "2K", width: 2160, height: 1440, unit: "px" },
   { id: "l32-1920", format: "3x2", label: "Surface Laptop", width: 2880, height: 1920, unit: "px" },
   { id: "l32-2000", format: "3x2", label: "Surface Pro", width: 3000, height: 2000, unit: "px" },
+  { id: "macbook-pro-14-retina", format: "3x2", label: "Retina MacBook Pro 14″", width: 3024, height: 1964, unit: "px" },
 ];
 
 export const formatOf = (size: SizePreset) => FORMATS.find((f) => f.id === size.format)!;

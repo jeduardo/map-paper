@@ -96,7 +96,7 @@ export function parsePreset(text: string): Preset {
   const output = p.output
     ? {
         ...p.output,
-        notchContour: p.version === 1 ? false : p.output.notchContour ?? false,
+        notchContour: p.version === 2 && p.output.notchContour === true,
       }
     : undefined;
   return { ...p, version: 2, ...(output ? { output } : {}) } as Preset;

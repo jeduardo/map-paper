@@ -74,7 +74,7 @@ poster is never stored. R2 is free up to 10 GB, with no charge for downloads. On
 
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create map-paper-gallery
+npx wrangler r2 bucket create maps
 ```
 
 The bucket is bound as `GALLERY` in [`wrangler.toml`](wrangler.toml), so deploys pick it up.

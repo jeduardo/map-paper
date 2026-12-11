@@ -60,6 +60,17 @@ test("version 2 presets preserve the saved notch setting", () => {
   }
 });
 
+test("malformed version 2 notch values default to off", () => {
+  const value = {
+    ...defaultPreset,
+    output: { ...defaultPreset.output, notchContour: "false" },
+  };
+
+  const preset = parsePreset(JSON.stringify(value));
+
+  assert.equal(preset.output.notchContour, false);
+});
+
 test("unsupported preset versions are rejected", () => {
   const value = { ...defaultPreset, version: 3 };
 

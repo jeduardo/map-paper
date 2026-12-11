@@ -6,6 +6,12 @@ import { drawOverlay, loadFonts, type OverlayText } from "../poster/drawOverlay"
 import type { ViewState } from "../store";
 import type { Highlight } from "../config/highlight";
 import { drawHighlightLabels, loadLabelFonts, placeLabels } from "../poster/highlightLabels";
+import {
+  clearMacbookNotchArea,
+  clearMacbookNotchTopRule,
+  drawMacbookNotchContour,
+  macbookNotchContourWidth,
+} from "../poster/macbookNotch";
 
 interface ExportOptions {
   spec: StyleSpec;
@@ -22,6 +28,7 @@ interface ExportOptions {
   /** Draw place names on the map. */
   labels: boolean;
   highlights?: Highlight[];
+  notchSizeId?: string;
 }
 
 /**
@@ -84,6 +91,27 @@ export async function renderPoster(opts: ExportOptions): Promise<Blob> {
     const paint = (c: CanvasRenderingContext2D) => {
       drawHighlightLabels(c, opts.width, opts.height, labels);
       drawOverlay(c, opts.width, opts.height, opts.spec, opts.text);
+      if (opts.notchSizeId) {
+        const borderInset =
+          opts.spec.frameWidth * Math.min(opts.width, opts.height) * opts.text.borderScale;
+        clearMacbookNotchArea(c, opts.width, opts.height, opts.notchSizeId);
+        clearMacbookNotchTopRule(
+          c,
+          opts.width,
+          opts.height,
+          opts.notchSizeId,
+          borderInset,
+          macbookNotchContourWidth(opts.width, opts.height),
+        );
+        drawMacbookNotchContour(
+          c,
+          opts.width,
+          opts.height,
+          opts.notchSizeId,
+          opts.spec.colors.text,
+          borderInset,
+        );
+      }
     };
 
     const out = document.createElement("canvas");
@@ -99,6 +127,9 @@ export async function renderPoster(opts: ExportOptions): Promise<Blob> {
       try {
         fx.render(mapCanvas, overlay, opts.width, opts.height, opts.fx);
         ctx.drawImage(fx.canvas, 0, 0);
+        if (opts.notchSizeId) {
+          clearMacbookNotchArea(ctx, opts.width, opts.height, opts.notchSizeId);
+        }
       } finally {
         fx.dispose();
       }

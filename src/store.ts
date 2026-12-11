@@ -70,6 +70,7 @@ interface PosterStore {
   fxAmount: number;
   sizeId: string;
   dpi: number;
+  notchContour: boolean;
   /**
    * True once the user has settled on a place (searched, used their location,
    * panned/zoomed the map, loaded a preset, or picked a style). While pinned,
@@ -96,6 +97,7 @@ interface PosterStore {
   setPatternColor: (layer: keyof NonNullable<StyleSpec["patterns"]>, value: string) => void;
   setRoadColor: (cls: string, value: string) => void;
   set: (patch: Partial<Pick<PosterStore, Editable>>) => void;
+  setNotchContour: (enabled: boolean) => void;
   /** New style, new place, and a fresh but still harmonious recolour. */
   randomise: () => void;
   /** Restores a poster exported earlier as JSON. */
@@ -199,6 +201,7 @@ export const usePoster = create<PosterStore>((set) => ({
   fxAmount: 0.5,
   sizeId: SIZES.find((z) => z.id === params.get("size"))?.id ?? DEFAULT_SIZE_ID,
   dpi: 300,
+  notchContour: false,
   // A view opened with explicit ?lat/?lng is already a deliberate place.
   locationPinned: params.has("lat") || params.has("lng"),
   // A user-driven pan/zoom (userMoved) pins the location; programmatic moves don't.
@@ -284,6 +287,7 @@ export const usePoster = create<PosterStore>((set) => ({
     })),
   setRoadColor: (cls, value) =>
     set((s) => ({ spec: { ...s.spec, roadColors: { ...s.spec.roadColors, [cls]: value } } })),
+  setNotchContour: (notchContour) => set({ notchContour }),
   set: (patch) => {
     if (patch.uiTheme) {
       try {

@@ -160,6 +160,7 @@ function presetState(p: Preset, fallback?: { sizeId: string; dpi: number }) {
     fxAmount: p.effects?.amount ?? 0.5,
     sizeId: SIZES.find((z) => z.id === p.output?.sizeId)?.id ?? fallback?.sizeId ?? DEFAULT_SIZE_ID,
     dpi: p.output?.dpi ?? fallback?.dpi ?? 300,
+    notchContour: p.output?.notchContour ?? false,
     highlights: clone(p.highlights ?? []),
     drift: null,
   };

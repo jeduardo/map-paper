@@ -1,7 +1,7 @@
 const MACBOOK_NOTCHES: Record<string, { width: number; height: number }> = {
   "macbook-air-13": { width: 0.1311, height: 0.036 },
   "macbook-air-15": { width: 0.12236, height: 0.03375 },
-  "macbook-pro-14-retina": { width: 0.12236, height: 0.0315 },
+  "macbook-pro-14": { width: 0.12236, height: 0.0315 },
   "macbook-pro-16": { width: 0.10925, height: 0.02925 },
 };
 

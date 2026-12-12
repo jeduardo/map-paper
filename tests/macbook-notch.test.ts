@@ -13,7 +13,7 @@ import {
 const models = [
   ["macbook-air-13", 2560, 1664, 0.1311, 0.036],
   ["macbook-air-15", 2880, 1864, 0.12236, 0.03375],
-  ["macbook-pro-14-retina", 3024, 1964, 0.12236, 0.0315],
+  ["macbook-pro-14", 3024, 1964, 0.12236, 0.0315],
   ["macbook-pro-16", 3456, 2234, 0.10925, 0.02925],
 ] as const;
 
@@ -45,7 +45,7 @@ test("notchless and non-MacBook sizes draw no contour", () => {
     beginPath() { beginPaths += 1; },
   } as unknown as CanvasRenderingContext2D;
 
-  drawMacbookNotchContour(ctx, 3024, 1964, "macbook-pro-14-retina", "#000", 0, false);
+  drawMacbookNotchContour(ctx, 3024, 1964, "macbook-pro-14", "#000", 0, false);
   drawMacbookNotchContour(ctx, 1920, 1280, "surface-go", "#000", 0);
   assert.equal(beginPaths, 0);
 });
@@ -78,8 +78,8 @@ test("notch contour starts below the top border in the outer border color", () =
     },
   } as unknown as CanvasRenderingContext2D;
 
-  const contour = macbookNotchContourBounds("macbook-pro-14-retina", 3024, 1964)!;
-  drawMacbookNotchContour(ctx, 3024, 1964, "macbook-pro-14-retina", "#000", 52);
+  const contour = macbookNotchContourBounds("macbook-pro-14", 3024, 1964)!;
+  drawMacbookNotchContour(ctx, 3024, 1964, "macbook-pro-14", "#000", 52);
   assert.deepEqual(calls, [
     "begin",
     "move",
@@ -111,7 +111,7 @@ test("notch cutout clears the map area with alpha", () => {
     fill() { operations.push(this.globalCompositeOperation); },
   } as unknown as CanvasRenderingContext2D;
 
-  clearMacbookNotchArea(ctx, 3024, 1964, "macbook-pro-14-retina");
+  clearMacbookNotchArea(ctx, 3024, 1964, "macbook-pro-14");
   assert.ok(operations.includes("destination-out"));
 });
 
@@ -128,16 +128,16 @@ test("top border clearing spans the outer contour and only its rule", () => {
   } as unknown as CanvasRenderingContext2D;
   const width = 3024;
   const height = 1964;
-  const contour = macbookNotchContourBounds("macbook-pro-14-retina", width, height)!;
+  const contour = macbookNotchContourBounds("macbook-pro-14", width, height)!;
 
-  clearMacbookNotchTopRule(ctx, width, height, "macbook-pro-14-retina", 52, 3);
+  clearMacbookNotchTopRule(ctx, width, height, "macbook-pro-14", 52, 3);
 
   assert.equal(compositeOperation, "source-over");
   assert.deepEqual(cleared, [contour.x, 50.5, contour.width, 3]);
 });
 
 test("notch clip path keeps the map outside the notch indentation", () => {
-  const path = macbookNotchClipPath("macbook-pro-14-retina", 3024, 1964);
+  const path = macbookNotchClipPath("macbook-pro-14", 3024, 1964);
   assert.ok(path?.startsWith('path("M 0 0 H '));
   assert.ok(path?.endsWith('V 1964 H 0 Z")'));
 });

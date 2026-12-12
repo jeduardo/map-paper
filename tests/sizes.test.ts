@@ -16,6 +16,10 @@ test("MacBook format contains native resolutions for current Air and Pro models"
   );
 });
 
+test("MacBook Pro 14 has the model-based preset ID", () => {
+  assert.equal(SIZES.find((size) => size.label === "Pro 14″")?.id, "macbook-pro-14");
+});
+
 test("Surface Go is available in the existing Laptop 3:2 format", () => {
   assert.deepEqual(
     SIZES.find((size) => size.id === "surface-go"),

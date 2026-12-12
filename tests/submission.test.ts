@@ -30,7 +30,7 @@ test("accepts version 2 presets with notch state", async () => {
   const presetV2 = {
     ...preset,
     version: 2,
-    output: { sizeId: "macbook-pro-14-retina", dpi: 300, notchContour: true },
+    output: { sizeId: "macbook-pro-14", dpi: 300, notchContour: true },
   };
   const result = await parseSubmission(form({ styleName: "MacBook", preset: presetV2 }));
 

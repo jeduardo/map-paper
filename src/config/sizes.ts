@@ -43,7 +43,7 @@ export const SIZES: SizePreset[] = [
   { id: "surface-go", format: "3x2", label: "Surface Go", width: 1920, height: 1280, unit: "px" },
   { id: "macbook-air-13", format: "macbook", label: "Air 13″", width: 2560, height: 1664, unit: "px" },
   { id: "macbook-air-15", format: "macbook", label: "Air 15″", width: 2880, height: 1864, unit: "px" },
-  { id: "macbook-pro-14-retina", format: "macbook", label: "Pro 14″", width: 3024, height: 1964, unit: "px" },
+  { id: "macbook-pro-14", format: "macbook", label: "Pro 14″", width: 3024, height: 1964, unit: "px" },
   { id: "macbook-pro-16", format: "macbook", label: "Pro 16″", width: 3456, height: 2234, unit: "px" },
 ];
 
